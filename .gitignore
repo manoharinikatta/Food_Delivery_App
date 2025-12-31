@@ -1,0 +1,3 @@
+# Ignore local SQLite database files created during development
+food_delivery.db
+food-delivery.db

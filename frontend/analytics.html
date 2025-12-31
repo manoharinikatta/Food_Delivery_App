@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Analytics Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    canvas {
+      background: white;
+      padding: 15px;
+      margin: 30px auto;
+      display: block;
+      max-width: 600px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>📊 Analytics Dashboard</h2>
+
+<canvas id="avgDeliveryChart"></canvas>
+<canvas id="peakOrdersChart"></canvas>
+<canvas id="topRestaurantsChart"></canvas>
+
+<script src="analytics.js"></script>
+</body>
+</html>

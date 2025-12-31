@@ -1,0 +1,41 @@
+services:
+  food_mysql:
+    image: mysql:8.0
+    container_name: food_mysql
+    environment:
+      MYSQL_DATABASE: food_delivery
+      MYSQL_USER: fooduser
+      MYSQL_PASSWORD: foodpass
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: food_delivery_backend
+    depends_on:
+      food_mysql:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    environment:
+      DB_HOST: food_mysql
+      DB_USER: fooduser
+      DB_PASSWORD: foodpass
+      DB_NAME: food_delivery
+
+  frontend:
+    build: ./frontend
+    container_name: food_delivery_frontend
+    ports:
+      - "8080:80"
+
+volumes:
+  mysql_data:
